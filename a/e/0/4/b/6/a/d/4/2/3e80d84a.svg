@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210">
+  <defs><marker id="direction" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#98f5d9"/></marker></defs>
+  <rect x="1" y="1" width="478" height="208" rx="8" fill="#10252b" stroke="#46786b"/>
+  <g stroke="#98f5d9" stroke-width="2" fill="none">
+    <path d="M68 106h131l98-58" marker-end="url(#direction)"/>
+    <path d="M160 160l103-92" stroke="#76eacf" stroke-width="10" opacity=".55"/>
+    <circle cx="161" cy="159" r="9" fill="#10252b"/>
+  </g>
+  <g fill="#d1e8e0" font-family="sans-serif" font-size="16">
+    <text x="65" y="88">接近方向</text>
+    <text x="114" y="186">ビット</text>
+    <text x="266" y="121">シールド</text>
+    <text x="310" y="52">進路が逸れる</text>
+  </g>
+</svg>

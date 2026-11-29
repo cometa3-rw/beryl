@@ -1,7 +1,13 @@
-import { assets, demos, recordPaths, records } from './catalog.js';
+import { assets, codes, demos, recordPaths, records } from './catalog.js';
+import { createAccess } from './access.js';
 
-const access = { level: () => 0 };
+const access = createAccess(codes);
 const screen = document.querySelector('#screen');
+const dialog = document.querySelector('#access');
+const form = document.querySelector('#code-form');
+const input = document.querySelector('#code');
+const feedback = document.querySelector('#feedback');
+const announcement = document.querySelector('#announcement');
 const parentLink = document.querySelector('#parent-link');
 const accessLevel = document.querySelector('#access-level');
 const novel = 'https://kakuyomu.jp/works/11054822664931823071';
@@ -14,7 +20,7 @@ const channels = [
 const groups = {
   world: { title: 'WORLD', parent: 'archive', icon: 'world', entries: [
     { title: 'PREVIOUS WORLD', subtitle: '転生前の世界', route: 'group/previous-world' },
-
+    { title: 'CURRENT WORLD', subtitle: '転生後の世界', route: 'group/new-world' },
   ] },
   'previous-world': { title: 'PREVIOUS WORLD', subtitle: '転生前の世界', parent: 'group/world', icon: 'world',
     overviewRecord: 'previous-world', entries: ['veridian', 'planetary-survey',
@@ -66,7 +72,9 @@ const glyphPaths = {
   memo: '<path d="M12 11h24v26H12zM17 17h14M17 23h14M17 29h8"/>',
   identity: '<circle cx="24" cy="24" r="14"/><path d="M24 5v8m0 22v8M5 24h8m22 0h8M16 24h4l2-5 3 10 2-5h5"/>',
 };
+let returnFocus;
 let request;
+let submitting = false;
 let renderSerial = 0;
 
 function escape(value) {
@@ -214,7 +222,7 @@ function hologram(type, variant = 'record') {
 }
 function restrictedSection() {
   return `<p class="readout-restricted">アクセスレベルが不足しています</p>
-    <div class="readout-restricted-actions"><a href="${novel}" target="_blank" rel="noopener noreferrer">READ STORY ↗</a></div>`;
+    <div class="readout-restricted-actions"><button data-code type="button">ENTER CODE</button><a href="${novel}" target="_blank" rel="noopener noreferrer">READ STORY ↗</a></div>`;
 }
 function assetUrl(id) {
   const { src } = assets[id];
@@ -479,7 +487,71 @@ async function render(focus = true) {
   }
 }
 
-window.addEventListener('hashchange', () => render());
+function codeFeedback(message, invalid = false) {
+  feedback.textContent = message;
+  if (invalid) {
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  } else {
+    input.removeAttribute('aria-invalid');
+  }
+}
+
+// Event delegation is needed because the code button can appear in a locked readout.
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-code]');
+  if (!trigger || submitting) return;
+  returnFocus = trigger;
+  form.reset();
+  codeFeedback('');
+  dialog.showModal();
+});
+document.querySelector('#close-code').addEventListener('click', () => dialog.close());
+function isOutsideAccessDialog(event) {
+  if (event.target !== dialog) return false;
+  const { left, right, top, bottom } = dialog.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right ||
+    event.clientY < top || event.clientY > bottom;
+}
+let startedOnAccessBackdrop = false;
+dialog.addEventListener('pointerdown', (event) => {
+  startedOnAccessBackdrop = isOutsideAccessDialog(event);
+});
+dialog.addEventListener('click', (event) => {
+  if (startedOnAccessBackdrop && isOutsideAccessDialog(event)) dialog.close();
+  startedOnAccessBackdrop = false;
+});
+dialog.addEventListener('close', () => {
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+});
+input.addEventListener('input', () => codeFeedback(''));
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (submitting) return;
+  if (!input.value.trim()) {
+    codeFeedback('コードを入力してください。', true);
+    return;
+  }
+  submitting = true;
+  try {
+    const result = await access.register(input.value);
+    if (result === 'registered') {
+      dialog.close();
+      await render(false);
+      if (!returnFocus?.isConnected) screen.focus({ preventScroll: true });
+      announcement.textContent = 'アクセスコードを登録しました。';
+    } else if (result === 'duplicate') {
+      codeFeedback('このコードは登録済みです。');
+    } else {
+      codeFeedback('コードが一致しません。', true);
+    }
+  } catch {
+    codeFeedback('照合できませんでした。HTTPS または localhost で開き直してください。');
+  } finally {
+    submitting = false;
+  }
+});
+window.addEventListener('hashchange', () => { if (dialog.open) dialog.close(); render(); });
 
 async function start() {
   if (reducedMotion) { await render(false); return; }

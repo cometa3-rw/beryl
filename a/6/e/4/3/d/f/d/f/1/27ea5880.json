@@ -2,5 +2,17 @@
   "id": "veil",
   "observation": "V-FRAMEに接続する防護用拡張ユニット。防御ビットを任意の位置へ展開し、シールドを形成することで使用者を保護する。",
   "worldLayout": "visual",
-  "sections": []
+  "sections": [
+    {
+      "title": "MODULES",
+      "type": "modules",
+      "items": [
+        {
+          "level": 1,
+          "label": "CORE — コア",
+          "text": "VEILの基幹部。防御ビットの展開元となる。"
+        }
+      ]
+    }
+  ]
 }
