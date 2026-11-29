@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 186" role="img" aria-labelledby="beryl-logo-title beryl-logo-desc">
+  <title id="beryl-logo-title">BERYL logo</title>
+  <desc id="beryl-logo-desc">Animated crystal-core logo for BERYL, Veridian's general-purpose OS.</desc>
+
+  <defs>
+    <linearGradient id="beryl-logo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14282C"/>
+      <stop offset="100%" stop-color="#102126"/>
+    </linearGradient>
+    <linearGradient id="beryl-logo-lines" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B8FFF0"/>
+      <stop offset="45%" stop-color="#70D7BF"/>
+      <stop offset="100%" stop-color="#3AAE96"/>
+    </linearGradient>
+    <linearGradient id="beryl-logo-scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#70D7BF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#C9FFF4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#70D7BF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="beryl-logo-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="beryl-logo-clip">
+      <polygon points="110,35 160,64 160,122 110,151 60,122 60,64"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .beryl-outline {
+      stroke-dasharray: 360;
+      stroke-dashoffset: 0;
+      animation: beryl-draw 1.4s ease-out both, beryl-breathe 3.5s ease-in-out 1.4s infinite;
+    }
+    .beryl-inner { animation: beryl-appear .8s ease-out .65s both; }
+    .beryl-facet {
+      opacity: .12;
+      animation: beryl-facet-pulse 3.4s ease-in-out 1.1s infinite;
+    }
+    .beryl-scan {
+      opacity: 0;
+      animation: beryl-sweep 4.4s ease-in-out 1.3s infinite;
+    }
+    .beryl-name { animation: beryl-appear .8s ease-out .85s both; }
+    .beryl-subtitle { animation: beryl-appear .8s ease-out 1.15s both; }
+    @keyframes beryl-draw {
+      from { stroke-dashoffset: 360; opacity: .7; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes beryl-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes beryl-breathe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .78; }
+    }
+    @keyframes beryl-facet-pulse {
+      0%, 100% { opacity: .09; }
+      50% { opacity: .28; }
+    }
+    @keyframes beryl-sweep {
+      0%, 10% { transform: translateX(0); opacity: 0; }
+      21% { opacity: .65; }
+      52% { transform: translateX(250px); opacity: .42; }
+      60%, 100% { transform: translateX(250px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beryl-outline, .beryl-inner, .beryl-facet, .beryl-scan,
+      .beryl-name, .beryl-subtitle {
+        animation: none !important;
+      }
+      .beryl-outline, .beryl-inner, .beryl-name, .beryl-subtitle { opacity: 1 !important; }
+      .beryl-facet { opacity: .15 !important; }
+      .beryl-scan { display: none; }
+    }
+  </style>
+
+  <!-- Brand symbol -->
+  <rect x="18" y="18" width="184" height="150" rx="26" fill="url(#beryl-logo-bg)"/>
+  <polygon class="beryl-facet" points="110,93 160,64 160,122 110,151" fill="#70D7BF"/>
+  <polygon class="beryl-outline" points="110,35 160,64 160,122 110,151 60,122 60,64"
+    fill="none" stroke="url(#beryl-logo-lines)" stroke-width="4.5" stroke-linejoin="round"
+    filter="url(#beryl-logo-glow)"/>
+  <g class="beryl-inner" stroke="url(#beryl-logo-lines)" stroke-width="2.8"
+    fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 35 V151 M60 64 L110 93 L160 64 M60 122 L110 93 L160 122"/>
+  </g>
+  <g clip-path="url(#beryl-logo-clip)">
+    <path class="beryl-scan" d="M-78 18 H-22 L20 166 H-36 Z" fill="url(#beryl-logo-scan)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <text class="beryl-name" x="235" y="99" fill="#E4F3EF" font-size="58"
+      font-weight="700" letter-spacing="7">BERYL</text>
+    <text class="beryl-subtitle" x="237" y="133" fill="#8FB7B0" font-size="15"
+      font-weight="500" letter-spacing="2.8">VERIDIAN GENERAL OS</text>
+  </g>
+</svg>

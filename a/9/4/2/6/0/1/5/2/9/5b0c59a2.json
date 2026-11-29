@@ -1,0 +1,15 @@
+{
+  "id": "v-frame",
+  "observation": "ヴェリディアン製の多目的惑星調査スーツ。衣服を主体とした薄型の精密機構を持ち、各種拡張ユニットを接続できる。拡張ユニットは通常時にはコンパクトに格納され、観測や防護など、必要な機能に応じて展開する。惑星調査員の活動を支える装備システム。",
+  "worldLayout": "visual",
+  "sections": [
+    {
+      "title": "EXTENSION UNITS",
+      "type": "links",
+      "records": [
+        "veil",
+        "vista"
+      ]
+    }
+  ]
+}

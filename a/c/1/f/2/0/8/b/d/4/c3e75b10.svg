@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 -4 512 512">
+  <title>ルヴィー</title>
+  <defs>
+    <linearGradient id="letter-light" x1="0%" y1="0%" x2="100%" y2="28%">
+      <stop offset="0" stop-color="#e0fff4" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e0fff4" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#e0fff4" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="letter-clip"><use href="#rv-mark"/></clipPath>
+  </defs>
+  <style>
+    .satellite {
+      offset-path: path("M455.602 187.358 A189 100 -20 0 1 100.398 316.642 A189 100 -20 0 1 455.602 187.358");
+      offset-anchor: 0 0;
+      offset-rotate: 0deg;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .satellite { animation: orbit 6s linear infinite; }
+      .letter-wave { animation: sweep 2.6s linear infinite; }
+    }
+    @keyframes orbit { to { offset-distance: 100%; } }
+    @keyframes sweep {
+      0% { transform: translateX(0); }
+      72%, 100% { transform: translateX(246px); }
+    }
+  </style>
+  <g fill="none" stroke="#79c1b1" stroke-width="6.5" stroke-opacity=".46">
+      <path d="M457.149 192.365 A189 100 -20 1 1 351.852 137.948"/>
+      <path d="M371.422 138.913 A189 100 -20 0 1 384.564 140.637"/>
+      <path d="M403.865 145.150 A189 100 -20 0 1 414.707 149.034"/>
+      <path d="M429.857 156.864 A189 100 -20 0 1 437.842 162.709"/>
+      <path d="M446.965 172.023 A189 100 -20 0 1 451.945 179.414"/>
+      <path d="M455.602 187.358 A189 100 -20 0 1 456.687 190.677"/>
+  </g>
+  <g class="satellite">
+    <circle r="25" fill="#79c1b1" fill-opacity=".12"/>
+    <circle r="17" fill="#a4dbca" opacity=".67"/>
+    <circle r="10" fill="#e0fff4" opacity=".82"/>
+  </g>
+  <g id="gem" transform="translate(-7.5 -5)">
+  <g opacity=".56" stroke="#9bd8cb" stroke-opacity=".38" stroke-width="1.4" stroke-linejoin="round">
+  <path d="M291 174 L349 200 L374 254 L354 301 L343 312 L282 340 L219 310 L197 257 L230 197 Z" fill="#457d74"/>
+  <path d="M230 197 L291 174 L349 200 L230 202 Z" fill="#65978c" />
+  <path d="M230 202 L197 257 L239 245 L255 228 Z" fill="#487e75" />
+  <path d="M197 257 L239 245 L274 290 L219 310 Z" fill="#396c65" />
+  <path d="M219 310 L274 290 L282 340 Z" fill="#305c57" />
+  <path d="M282 340 L274 290 L343 312 Z" fill="#2d5955" />
+  <path d="M343 312 L315 260 L374 254 L354 301 Z" fill="#36655f" />
+  <path d="M349 200 L374 254 L315 260 L304 217 Z" fill="#52877c" />
+  <path d="M255 228 L230 202 L349 200 L304 217 Z" fill="#5b8e83" />
+  </g>
+  <!-- Unified pictogram: an open R-bowl flows into the V. No typeface. -->
+  <path id="rv-mark" d="M256 209 L308 209 C330 209 345 220 347 234 C350 248 339 259 311 265 L298 268 L274 316 L225 243 L248 241 L274 287 L293 254 L308 250 C323 246 329 241 329 234 C329 228 323 222 306 222 L263 222 Z" fill="#c2e9df" fill-opacity=".88" />
+  <g clip-path="url(#letter-clip)">
+    <rect class="letter-wave" x="122" y="195" width="97" height="125" fill="url(#letter-light)"/>
+  </g>
+</g>
+</svg>
