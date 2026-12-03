@@ -26,6 +26,9 @@
     </div>
     <div class="header-access">
       <span id="access-level" class="index-number" title="現在の解放レベル">L0</span>
+      <button class="icon-control access-control" type="button" data-code aria-label="アクセスコードを入力" aria-describedby="access-level" title="アクセスコード">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+      </button>
     </div>
   </header>
 
@@ -46,6 +49,20 @@
   <dialog id="boot" aria-label="BERYL 起動中">
     <img class="boot-logo" data-src="./BERYL_logo_animated.svg" alt="BERYL — Veridian General OS" width="480" height="186" fetchpriority="high">
     <button type="button" id="skip-boot">SKIP</button>
+  </dialog>
+
+  <dialog id="access" aria-labelledby="access-title">
+    <form id="code-form" novalidate>
+      <div class="dialog-eyebrow">SECURE CHANNEL / 01</div>
+      <h2 id="access-title">ACCESS CODE</h2>
+      <label class="visually-hidden" for="code">アクセスコード</label>
+      <input id="code" name="code" aria-required="true" aria-describedby="feedback" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ENTER CODE" autofocus>
+      <p id="feedback" role="status"></p>
+      <div class="dialog-actions">
+        <button class="submit-access" type="submit">UNLOCK <span aria-hidden="true">↗</span></button>
+        <button type="button" id="close-code">CANCEL</button>
+      </div>
+    </form>
   </dialog>
   <div class="visually-hidden" id="announcement" role="status"></div>
 </body>
